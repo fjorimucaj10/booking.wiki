@@ -1,0 +1,49 @@
+# Semantic Web
+
+## WP1: Selection of the domain and website to be crawled
+The website we have choose to be crawled is [Booking.com](booking.com)
+
+## WP2: Crawl identified websites and collect the annotations
+
+## Tools Used
+
+### Scrapy
+
+Scrapy is an open-source and collaborative web crawling framework for Python. It provides a simple and efficient way to extract data from websites, offering features such as built-in support for selecting and extracting data using XPath or CSS selectors, robust error handling, and asynchronous processing.
+
+### JSON
+
+JSON (JavaScript Object Notation) is a lightweight data-interchange format that is easy for humans to read and write, and easy for machines to parse and generate. It is commonly used for representing structured data, making it an ideal format for storing the extracted schema annotations.
+
+## Project Components
+
+### `BookingSpider` Class
+
+The `BookingSpider` class is the main component of the project. It is a Scrapy spider responsible for crawling booking.com pages, extracting schema annotations, and saving the data to a JSON file.
+
+
+## WP3 – Analysis of the ontology used by the crawled data
+
+| Schema Class | Count | Percentage |
+|--------------|-------|------------|
+| Hotel        | 1007  | 100.0%     |
+
+| Schema Property  | Count | Percentage |
+|------------------|-------|------------|
+| url              | 1007  | 10.53%     |
+| @context         | 1007  | 10.53%     |
+| address          | 1007  | 10.53%     |
+| priceRange       | 1007  | 10.53%     |
+| description      | 1007  | 10.53%     |
+| hasMap           | 1007  | 10.53%     |
+| name             | 1007  | 10.53%     |
+| @type            | 1007  | 10.53%     |
+| image            | 1007  | 10.53%     |
+| aggregateRating  | 497   | 5.20%      |
+
+Each row in the table represents either a schema class or a schema property. For schema classes, we have columns for the class name, count, and percentage. For schema properties, we have columns for the property name, count, and percentage.
+
+This table provides a concise summary of the ontology used by the data, showing the distribution of schema classes and properties along with their relative frequencies.
+
+## WP4 - Implementation of RDFS Reasoning
+

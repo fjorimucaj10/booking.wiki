@@ -47,3 +47,17 @@ This table provides a concise summary of the ontology used by the data, showing 
 
 ## WP4 - Implementation of RDFS Reasoning
 
+Booking.com use RDFS inferencing:
+
+_SubClassOf Entailment:_
+In Booking.com's ontology, they have classes like Accommodation, Hotel, and Apartment. We are focusing in Hotel which is subclasses of Accommodation, and a user searches for available accommodations, the inference engine automatically include hotels in the search results because they are subclasses of Accommodation. This ensures that users are presented with a comprehensive list of available options.
+
+_SubPropertyOf Entailment:_
+We infer subproperty relationships based on the properties used in the data. There are properties like hasPriceRange and hasMap, and hasMap is considered a more specific version of hasLocation, we can infer that hasMap is a subproperty of hasLocation.
+
+_Domain Entailment:_
+Considering the property address, which contains information about the address of each hotel, we can infer that each hotel entity is an instance of the domain class associated with the address property (i.e., PostalAddress). This ensures that the data conforms to the expected structure.
+
+_Range Entailment:_
+For properties like aggregateRating, which contain rating values, we can infer that the range of these properties includes numerical values representing ratings. Additionally, for properties like priceRange, we can infer that the range includes textual representations of price ranges.
+

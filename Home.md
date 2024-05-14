@@ -49,15 +49,75 @@ This table provides a concise summary of the ontology used by the data, showing 
 
 Booking.com use RDFS inferencing:
 
-_SubClassOf Entailment:_
-In Booking.com's ontology, they have classes like Accommodation, Hotel, and Apartment. We are focusing in Hotel which is subclasses of Accommodation, and a user searches for available accommodations, the inference engine automatically include hotels in the search results because they are subclasses of Accommodation. This ensures that users are presented with a comprehensive list of available options.
+## RDFS Entailment Rules for Booking.com Schema Data
 
-_SubPropertyOf Entailment:_
-We infer subproperty relationships based on the properties used in the data. There are properties like hasPriceRange and hasMap, and hasMap is considered a more specific version of hasLocation, we can infer that hasMap is a subproperty of hasLocation.
+### rdfs1
+| Rule Name | If E contains:           | Then add:                |
+|-----------|--------------------------|--------------------------|
+| rdfs1     | `"@type": "Hotel"`      | `"@type": "LodgingBusiness"` |
 
-_Domain Entailment:_
-Considering the property address, which contains information about the address of each hotel, we can infer that each hotel entity is an instance of the domain class associated with the address property (i.e., PostalAddress). This ensures that the data conforms to the expected structure.
+### rdfs2
+| Rule Name | If E contains:                                | Then add:                           |
+|-----------|-----------------------------------------------|-------------------------------------|
+| rdfs2     | `"address": {...}, "@type": "Hotel"`         | `"address": {...}, "@type": "GeoCoordinates"` |
 
-_Range Entailment:_
-For properties like aggregateRating, which contain rating values, we can infer that the range of these properties includes numerical values representing ratings. Additionally, for properties like priceRange, we can infer that the range includes textual representations of price ranges.
+### rdfs3
+| Rule Name | If E contains:                               | Then add:                             |
+|-----------|----------------------------------------------|---------------------------------------|
+| rdfs3     | `"priceRange": "Prices for upcoming dates..."`, `"@type": "Hotel"` | `"priceRange": "Prices for upcoming dates...", "@type": "QuantitativeValue"` |
+
+### rdfs4a
+| Rule Name | If E contains:                   | Then add:                        |
+|-----------|----------------------------------|----------------------------------|
+| rdfs4a    | `"address": {...}, "@type": "Hotel"` | `"address": {...}, "@type": "PostalAddress"` |
+
+### rdfs4b
+| Rule Name | If E contains:                               | Then add:                             |
+|-----------|----------------------------------------------|---------------------------------------|
+| rdfs4b    | `"address": {...}, "@type": "PostalAddress"` | `"address": {...}, "@type": "Country"` |
+
+### rdfs5
+| Rule Name | If E contains:                         | Then add:                          |
+|-----------|----------------------------------------|------------------------------------|
+| rdfs5     | `"@type": "Hotel"`, `"aggregateRating": {...}` | `"@type": "AggregateRating"`      |
+
+### rdfs6
+| Rule Name | If E contains:                 | Then add:                          |
+|-----------|--------------------------------|------------------------------------|
+| rdfs6     | `"@type": "AggregateRating"`  | `"@type": "Rating"`               |
+
+### rdfs7
+| Rule Name | If E contains:                      | Then add:                          |
+|-----------|-------------------------------------|------------------------------------|
+| rdfs7     | `"@type": "AggregateRating"`       | `"@type": "Rating"`                |
+
+### rdfs8
+| Rule Name | If E contains:                           | Then add:                            |
+|-----------|------------------------------------------|--------------------------------------|
+| rdfs8     | `"@type": "Hotel"`                       | `"@type": "Place"`                   |
+
+### rdfs9
+| Rule Name | If E contains:                               | Then add:                              |
+|-----------|----------------------------------------------|----------------------------------------|
+| rdfs9     | `"@type": "Place"`, `"hasMap": "..."`       | `"@type": "Map"`, `"image": "..."`     |
+
+### rdfs10
+| Rule Name | If E contains:                                | Then add:                                |
+|-----------|-----------------------------------------------|------------------------------------------|
+| rdfs10    | `"@type": "Place"`, `"hasMap": "..."`        | `"@type": "ImageObject"`, `"hasMap": "..."` |
+
+### rdfs11
+| Rule Name | If E contains:                          | Then add:                            |
+|-----------|-----------------------------------------|--------------------------------------|
+| rdfs11    | `"@type": "ImageObject"`, `"image": "..."` | `"@type": "ImageObject"`           |
+
+### rdfs12
+| Rule Name | If E contains:                      | Then add:                         |
+|-----------|-------------------------------------|-----------------------------------|
+| rdfs12    | `"@type": "ImageObject"`           | `"@type": "MediaObject"`          |
+
+### rdfs13
+| Rule Name | If E contains:                           | Then add:                             |
+|-----------|------------------------------------------|---------------------------------------|
+| rdfs13    | `"@type": "MediaObject"`, `"url": "..."` | `"@type": "URL"`, `"url": "..."`     |
 

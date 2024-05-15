@@ -51,10 +51,7 @@ Booking.com use RDFS inferencing:
 
 ## RDFS Entailment Rules for Booking.com Schema Data
 
-### rdfs1
-| Rule Name | If E contains:           | Then add:                |
-|-----------|--------------------------|--------------------------|
-| rdfs1     | `"@type": "Hotel"`      | `"@type": "LodgingBusiness"` |
+
 
 ### rdfs2
 | Rule Name | If E contains:                                | Then add:                           |
@@ -65,16 +62,6 @@ Booking.com use RDFS inferencing:
 | Rule Name | If E contains:                               | Then add:                             |
 |-----------|----------------------------------------------|---------------------------------------|
 | rdfs3     | `"priceRange": "Prices for upcoming dates..."`, `"@type": "Hotel"` | `"priceRange": "Prices for upcoming dates...", "@type": "QuantitativeValue"` |
-
-### rdfs4a
-| Rule Name | If E contains:                   | Then add:                        |
-|-----------|----------------------------------|----------------------------------|
-| rdfs4a    | `"address": {...}, "@type": "Hotel"` | `"address": {...}, "@type": "PostalAddress"` |
-
-### rdfs4b
-| Rule Name | If E contains:                               | Then add:                             |
-|-----------|----------------------------------------------|---------------------------------------|
-| rdfs4b    | `"address": {...}, "@type": "PostalAddress"` | `"address": {...}, "@type": "Country"` |
 
 ### rdfs5
 | Rule Name | If E contains:                         | Then add:                          |
@@ -91,11 +78,6 @@ Booking.com use RDFS inferencing:
 |-----------|-------------------------------------|------------------------------------|
 | rdfs7     | `"@type": "AggregateRating"`       | `"@type": "Rating"`                |
 
-### rdfs8
-| Rule Name | If E contains:                           | Then add:                            |
-|-----------|------------------------------------------|--------------------------------------|
-| rdfs8     | `"@type": "Hotel"`                       | `"@type": "Place"`                   |
-
 ### rdfs9
 | Rule Name | If E contains:                               | Then add:                              |
 |-----------|----------------------------------------------|----------------------------------------|
@@ -111,13 +93,5 @@ Booking.com use RDFS inferencing:
 |-----------|-----------------------------------------|--------------------------------------|
 | rdfs11    | `"@type": "ImageObject"`, `"image": "..."` | `"@type": "ImageObject"`           |
 
-### rdfs12
-| Rule Name | If E contains:                      | Then add:                         |
-|-----------|-------------------------------------|-----------------------------------|
-| rdfs12    | `"@type": "ImageObject"`           | `"@type": "MediaObject"`          |
 
-### rdfs13
-| Rule Name | If E contains:                           | Then add:                             |
-|-----------|------------------------------------------|---------------------------------------|
-| rdfs13    | `"@type": "MediaObject"`, `"url": "..."` | `"@type": "URL"`, `"url": "..."`     |
 

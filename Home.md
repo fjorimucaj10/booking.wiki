@@ -30,16 +30,16 @@ The `BookingSpider` class is the main component of the project. It is a Scrapy s
 
 | Schema Property  | Count | Percentage |
 |------------------|-------|------------|
-| url              | 1007  | 10.53%     |
-| @context         | 1007  | 10.53%     |
-| address          | 1007  | 10.53%     |
-| priceRange       | 1007  | 10.53%     |
-| description      | 1007  | 10.53%     |
-| hasMap           | 1007  | 10.53%     |
-| name             | 1007  | 10.53%     |
-| @type            | 1007  | 10.53%     |
-| image            | 1007  | 10.53%     |
-| aggregateRating  | 497   | 5.20%      |
+| url              | 1007  | 100%     |
+| @context         | 1007  | 100%     |
+| address          | 1007  | 100%     |
+| priceRange       | 1007  | 100%     |
+| description      | 1007  | 100%     |
+| hasMap           | 1007  | 100%     |
+| name             | 1007  | 100%     |
+| @type            | 1007  | 100%     |
+| image            | 1007  | 100%     |
+| aggregateRating  | 497   | 49.35%      |
 
 Each row in the table represents either a schema class or a schema property. For schema classes, we have columns for the class name, count, and percentage. For schema properties, we have columns for the property name, count, and percentage.
 

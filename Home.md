@@ -54,49 +54,62 @@ Booking.com use RDFS inferencing:
 
 
 ### rdfs2
+Rule:If an entity has a property with a specified domain, then the subject must be an instance of that domain.
+If an entity of type "Hotel" has an address, then the address should be of type "GeoCoordinates".
+ 
 | Rule Name | If E contains:                                | Then add:                           |
 |-----------|-----------------------------------------------|-------------------------------------|
 | rdfs2     | `"address": {...}, "@type": "Hotel"`         | `"address": {...}, "@type": "GeoCoordinates"` |
 
 ### rdfs3
+Rule: If an entity has a property with a specified range, then the object must be an instance of that range.
+If an entity of type "Hotel" has a priceRange, then the priceRange should be of type "QuantitativeValue".
+
 | Rule Name | If E contains:                               | Then add:                             |
 |-----------|----------------------------------------------|---------------------------------------|
 | rdfs3     | `"priceRange": "Prices for upcoming dates..."`, `"@type": "Hotel"` | `"priceRange": "Prices for upcoming dates...", "@type": "QuantitativeValue"` |
 
 ### rdfs5 
 Rule: If a property is a subproperty of another property, then any subject-object pair related by the subproperty are also related by the superproperty.
-If `schema:aggregateRating` is a subproperty of `schema:rating`, then any entity with an `schema:aggregateRating` also has a `schema:rating`
+ If a hotel has an aggregate rating, it indicates that the rating itself is of type "AggregateRating".
+
+
 | Rule Name | If E contains:                         | Then add:                          |
 |-----------|----------------------------------------|------------------------------------|
 | rdfs5     | `"@type": "Hotel"`, `"aggregateRating": {...}` | `"@type": "AggregateRating"`      |
 
 ### rdfs6
-####Rule: Every property is an instance of `rdf:Property`. 
-If `schema:AggregateRating` is a property, then it is inferred to be of type `rdf:Property`. 
+Rule: Every property is an instance of `rdf:Property`. 
+This rule ensures that if something is an "AggregateRating", it is also a "Rating".
+
+
+
 | Rule Name | If E contains:                 | Then add:                          |
 |-----------|--------------------------------|------------------------------------|
 | rdfs6     | `"@type": "AggregateRating"`  | `"@type": "Rating"`               |
 
 ### rdfs7
-####SubProperty Transitivity **Rule:** If a property is a subproperty of another property, and that property is a subproperty of a third property, then the first property is a subproperty of the third property. **Example:** If `schema:aggregateRating` is a subproperty of `schema:rating`, and `schema:rating` is a subproperty of `schema:value`, then `schema:aggregateRating` is a subproperty of `schema:value`. 
+SubProperty Transitivity Rule: If a property is a subproperty of another property, and that property is a subproperty of a third property, then the first property is a subproperty of the third property.
+If `schema:aggregateRating` is a subproperty of `schema:rating`, and `schema:rating` is a subproperty of `schema:value`, then `schema:aggregateRating` is a subproperty of `schema:value`. 
 | Rule Name | If E contains:                      | Then add:                          |
 |-----------|-------------------------------------|------------------------------------|
 | rdfs7     | `"@type": "AggregateRating"`       | `"@type": "Rating"`                |
 
 ### rdfs9
+SubClassOf Rule: If a class is a subclass of another class, then any instance of the subclass is also an instance of the superclass.
+If a place has a map, the map itself is of type "Map", and if it has an image, it indicates the presence of an image.
+
 | Rule Name | If E contains:                               | Then add:                              |
 |-----------|----------------------------------------------|----------------------------------------|
 | rdfs9     | `"@type": "Place"`, `"hasMap": "..."`       | `"@type": "Map"`, `"image": "..."`     |
 
 ### rdfs10
+Rule: Every class is an instance of `rdfs:Class`.
+If `schema:Place` is a class, then it is inferred to be of type `rdfs:Class`. 
+This rule applies to classes being subclasses of themselves, reinforcing the type structure.
+
+
 | Rule Name | If E contains:                                | Then add:                                |
 |-----------|-----------------------------------------------|------------------------------------------|
 | rdfs10    | `"@type": "Place"`, `"hasMap": "..."`        | `"@type": "ImageObject"`, `"hasMap": "..."` |
-
-### rdfs11
-| Rule Name | If E contains:                          | Then add:                            |
-|-----------|-----------------------------------------|--------------------------------------|
-| rdfs11    | `"@type": "ImageObject"`, `"image": "..."` | `"@type": "ImageObject"`           |
-
-
 

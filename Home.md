@@ -64,17 +64,21 @@ Booking.com use RDFS inferencing:
 | rdfs3     | `"priceRange": "Prices for upcoming dates..."`, `"@type": "Hotel"` | `"priceRange": "Prices for upcoming dates...", "@type": "QuantitativeValue"` |
 
 ### rdfs5 
-SubPropertyOf**Rule:** If a property is a subproperty of another property, then any subject-object pair related by the subproperty are also related by the superproperty.**Example:** If `schema:aggregateRating` is a subproperty of `schema:rating`, then any entity with an `schema:aggregateRating` also has a `schema:rating`
+Rule: If a property is a subproperty of another property, then any subject-object pair related by the subproperty are also related by the superproperty.
+If `schema:aggregateRating` is a subproperty of `schema:rating`, then any entity with an `schema:aggregateRating` also has a `schema:rating`
 | Rule Name | If E contains:                         | Then add:                          |
 |-----------|----------------------------------------|------------------------------------|
 | rdfs5     | `"@type": "Hotel"`, `"aggregateRating": {...}` | `"@type": "AggregateRating"`      |
 
 ### rdfs6
+####Rule: Every property is an instance of `rdf:Property`. 
+If `schema:AggregateRating` is a property, then it is inferred to be of type `rdf:Property`. 
 | Rule Name | If E contains:                 | Then add:                          |
 |-----------|--------------------------------|------------------------------------|
 | rdfs6     | `"@type": "AggregateRating"`  | `"@type": "Rating"`               |
 
 ### rdfs7
+####SubProperty Transitivity **Rule:** If a property is a subproperty of another property, and that property is a subproperty of a third property, then the first property is a subproperty of the third property. **Example:** If `schema:aggregateRating` is a subproperty of `schema:rating`, and `schema:rating` is a subproperty of `schema:value`, then `schema:aggregateRating` is a subproperty of `schema:value`. 
 | Rule Name | If E contains:                      | Then add:                          |
 |-----------|-------------------------------------|------------------------------------|
 | rdfs7     | `"@type": "AggregateRating"`       | `"@type": "Rating"`                |

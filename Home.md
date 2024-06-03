@@ -116,7 +116,7 @@ This rule applies to classes being subclasses of themselves, reinforcing the typ
 ## WP7: Querying the data with SPARQL
 One query should be without a "SELECT" statement, the other two should cover the elements "BIND", "AGGREGATION" and "OPTIONAL".
 
-### Query1: Using no "SELECT" statement
+### Query 1: Using no "SELECT" statement
 
 _PREFIX schema: <http://schema.org/>_
 
@@ -231,7 +231,7 @@ _GROUP BY ?adjustedRegion ?region_
         sh:path schema:url ;
         sh:datatype xsd:anyURI ;
     ] ;
-.
+    .
 
 ### Shape for type "AggregateRating"
 
@@ -259,7 +259,7 @@ _GROUP BY ?adjustedRegion ?region_
         sh:datatype xsd:decimal ;
         sh:minCount 1 ;  # Required, assuming high usage
     ] ;
-.
+    .
 
 ### Shape for "PostalAddress"
 
@@ -298,6 +298,6 @@ _GROUP BY ?adjustedRegion ?region_
         sh:datatype xsd:string ;
         sh:minCount 1 ;  # Required, assuming high usage
     ] ;
-.
+    .
 
 

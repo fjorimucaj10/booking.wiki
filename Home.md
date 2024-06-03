@@ -113,3 +113,73 @@ This rule applies to classes being subclasses of themselves, reinforcing the typ
 |-----------|-----------------------------------------------|------------------------------------------|
 | rdfs10    | `"@type": "Place"`, `"hasMap": "..."`        | `"@type": "ImageObject"`, `"hasMap": "..."` |
 
+## WP7: Querying the data with SPARQL
+One query should be without a "SELECT" statement, the other two should cover the elements "BIND", "AGGREGATION" and "OPTIONAL".
+
+### Query1: Using no "SELECT" statement
+
+_PREFIX schema: <http://schema.org/>_
+
+_ASK WHERE {_
+  _?hotel a schema:Hotel ;_
+         _schema:address ?address ._
+  _?address schema:addressRegion "New York State" ._
+_}_
+
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/ed1ecbed-61ac-4937-a824-1d27250a3c26)
+
+
+### Query 2: Including "OPTIONAL" and "BIND"
+
+_PREFIX schema: <http://schema.org/>_
+_PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>_
+
+_SELECT (AVG(?adjustedRating) AS ?averageRating)_
+_WHERE {_
+  _?hotel a schema:Hotel ._
+  _OPTIONAL {_
+    _?hotel schema:aggregateRating ?rating ._
+    _?rating schema:ratingValue ?ratingValue ._
+  _}_
+  _BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)_
+_}_
+
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/949ddc0c-002c-4291-9368-b33dd6902142)
+
+### Query 3: Including "AVG" as "AGGREGATION"
+
+_PREFIX schema: <http://schema.org/>_
+_PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>_
+
+_SELECT (AVG(?adjustedRating) AS ?averageRating)_
+_WHERE {_
+  _?hotel a schema:Hotel ._
+  _OPTIONAL {_
+    _?hotel schema:aggregateRating ?rating ._
+    _?rating schema:ratingValue ?ratingValue ._
+  _}_
+  _BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)_
+_}_
+
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/6f3015b4-8a16-46a5-bcf5-066539091618)
+
+
+### Query 4: Including "OPTIONAL", "BIND" and "COUNT"
+
+_PREFIX schema: <http://schema.org/>_
+
+_SELECT ?region (COUNT(?hotel) AS ?hotelCount)_
+_WHERE {_
+  _?hotel a schema:Hotel ._
+  _OPTIONAL {_
+    _?hotel schema:address ?address ._
+    _?address schema:addressRegion ?region ._
+  _}_
+  _BIND(COALESCE(?region, "Unknown Region") AS ?adjustedRegion)_
+_}_
+_GROUP BY ?adjustedRegion ?region_
+
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/c02741cc-adde-4fc2-9d7d-86a5fca8ac52)
+
+
+

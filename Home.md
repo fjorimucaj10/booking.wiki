@@ -185,11 +185,11 @@ _GROUP BY ?adjustedRegion ?region_
 
 ### Shape for type "HOTEL"
 
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix schema: <http://schema.org/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-schema:HotelShape a sh:NodeShape ;
+    schema:HotelShape a sh:NodeShape ;
     sh:targetClass schema:Hotel ;
     
     sh:property [
@@ -235,11 +235,11 @@ schema:HotelShape a sh:NodeShape ;
 
 ### Shape for type "AggregateRating"
 
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix schema: <http://schema.org/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-schema:AggregateRatingShape a sh:NodeShape ;
+    schema:AggregateRatingShape a sh:NodeShape ;
     sh:targetClass schema:AggregateRating ;
     
     sh:property [

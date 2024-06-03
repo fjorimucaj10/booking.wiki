@@ -263,11 +263,11 @@ schema:AggregateRatingShape a sh:NodeShape ;
 
 ### Shape for "PostalAddress"
 
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix schema: <http://schema.org/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-schema:PostalAddressShape a sh:NodeShape ;
+    schema:PostalAddressShape a sh:NodeShape ;
     sh:targetClass schema:PostalAddress ;
     
     sh:property [

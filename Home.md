@@ -181,5 +181,123 @@ _GROUP BY ?adjustedRegion ?region_
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/c02741cc-adde-4fc2-9d7d-86a5fca8ac52)
 
+## WP8: Verifying your data with SHACL
+
+### Shape for type "HOTEL"
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+schema:HotelShape a sh:NodeShape ;
+    sh:targetClass schema:Hotel ;
+    
+    sh:property [
+        sh:path schema:name ;
+        sh:datatype xsd:string ;
+    ] ;
+    
+    sh:property [
+        sh:path schema:aggregateRating ;
+        sh:class schema:AggregateRating ;
+    ] ;
+
+    sh:property [
+        sh:path schema:image ;
+        sh:datatype xsd:anyURI ;
+    ] ;
+
+    sh:property [
+        sh:path schema:hasMap ;
+        sh:datatype xsd:anyURI ;
+    ] ;
+
+    sh:property [
+        sh:path schema:priceRange ;
+        sh:datatype xsd:string ;
+    ] ;
+
+    sh:property [
+        sh:path schema:address ;
+        sh:class schema:PostalAddress ;
+    ] ;
+
+    sh:property [
+        sh:path schema:description ;
+        sh:datatype xsd:string ;
+    ] ;
+
+    sh:property [
+        sh:path schema:url ;
+        sh:datatype xsd:anyURI ;
+    ] ;
+.
+
+### Shape for type "AggregateRating"
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+schema:AggregateRatingShape a sh:NodeShape ;
+    sh:targetClass schema:AggregateRating ;
+    
+    sh:property [
+        sh:path schema:bestRating ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+
+    sh:property [
+        sh:path schema:reviewCount ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+
+    sh:property [
+        sh:path schema:ratingValue ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+.
+
+### Shape for "PostalAddress"
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+schema:PostalAddressShape a sh:NodeShape ;
+    sh:targetClass schema:PostalAddress ;
+    
+    sh:property [
+        sh:path schema:addressLocality ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+
+    sh:property [
+        sh:path schema:addressCountry ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+
+    sh:property [
+        sh:path schema:postalCode ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+
+    sh:property [
+        sh:path schema:addressRegion ;
+        sh:datatype xsd:string ;
+    ] ;
+
+    sh:property [
+        sh:path schema:streetAddress ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;  # Required, assuming high usage
+    ] ;
+.
 
 

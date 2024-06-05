@@ -117,15 +117,16 @@ This rule applies to classes being subclasses of themselves, reinforcing the typ
 
 ## WP5 – Extension with OWL primitives and demonstration of reasoning 
 **SubPropertyOf Axiom:**
-The property "address" is a sub-property of "hasAddress".
+The property "streetAddress" is a sub-property of "address". This relationship implies that whenever an entity has a street address, it also has an address.
 ### Query
 PREFIX schema: <http://schema.org/>
 
-SELECT ?hotel ?address
+SELECT ?entity ?streetAddress
 WHERE {
-  ?hotel schema:address ?address .
+  ?entity schema:streetAddress ?streetAddress .
 }
-<img width="1386" alt="Screenshot 2024-06-05 at 11 47 59" src="https://github.com/fjorimucaj10/booking/assets/152699611/67f0ea9b-1711-4be8-84a4-97980b494faa">
+<img width="1386" alt="Screenshot 2024-06-05 at 12 09 30" src="https://github.com/fjorimucaj10/booking/assets/152699611/da00831a-6715-4080-8916-5ece0c7396ec">
+
 
 **Range Axiom:**
 The range of the property "address" is "PostalAddress".
@@ -138,6 +139,7 @@ WHERE {
   ?hotel schema:address ?address .
   ?address a schema:PostalAddress .
 }
+
 
 ## WP7: Querying the data with SPARQL
 One query should be without a "SELECT" statement, the other two should cover the elements "BIND", "AGGREGATION" and "OPTIONAL".

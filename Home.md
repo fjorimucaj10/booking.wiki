@@ -24,22 +24,24 @@ The `BookingSpider` class is the main component of the project. It is a Scrapy s
 
 ## WP3 – Analysis of the ontology used by the crawled data
 
-| Schema Class | Count | Percentage |
-|--------------|-------|------------|
-| Hotel        | 1007  | 100.0%     |
 
-| Schema Property  | Count | Percentage |
-|------------------|-------|------------|
-| url              | 1007  | 100%     |
-| @context         | 1007  | 100%     |
-| address          | 1007  | 100%     |
-| priceRange       | 1007  | 100%     |
-| description      | 1007  | 100%     |
-| hasMap           | 1007  | 100%     |
-| name             | 1007  | 100%     |
-| @type            | 1007  | 100%     |
-| image            | 1007  | 100%     |
-| aggregateRating  | 497   | 49.35%      |
+| Schema Class | Count | Percentage | Properties |
+|--------------|-------|------------|------------|
+| Hotel        | 1007  | 100.0%     | url, @context, address, priceRange, description, hasMap, name, @type, image, aggregateRating |
+
+| Schema Property  | Count | Percentage | Classes |
+|------------------|-------|------------|---------|
+| url              | 1007  | 100%       | Hotel   |
+| @context         | 1007  | 100%       | Hotel   |
+| address          | 1007  | 100%       | Hotel   |
+| priceRange       | 1007  | 100%       | Hotel   |
+| description      | 1007  | 100%       | Hotel   |
+| hasMap           | 1007  | 100%       | Hotel   |
+| name             | 1007  | 100%       | Hotel   |
+| @type            | 1007  | 100%       | Hotel   |
+| image            | 1007  | 100%       | Hotel   |
+| aggregateRating  | 497   | 49.35%     | Hotel   |
+
 
 Each row in the table represents either a schema class or a schema property. For schema classes, we have columns for the class name, count, and percentage. For schema properties, we have columns for the property name, count, and percentage.
 

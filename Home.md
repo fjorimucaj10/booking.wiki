@@ -115,18 +115,19 @@ This rule applies to classes being subclasses of themselves, reinforcing the typ
 |-----------|-----------------------------------------------|------------------------------------------|
 | rdfs10    | `"@type": "Place"`, `"hasMap": "..."`        | `"@type": "ImageObject"`, `"hasMap": "..."` |
 
-##WP5 – Extension with OWL primitives and demonstration of reasoning 
-###SubPropertyOf Axiom:
+## WP5 – Extension with OWL primitives and demonstration of reasoning 
+**SubPropertyOf Axiom:**
 The property "address" is a sub-property of "hasAddress".
-###Query
+### Query
 PREFIX schema: <http://schema.org/>
 
 SELECT ?hotel ?address
 WHERE {
   ?hotel schema:address ?address .
 }
+<img width="1386" alt="Screenshot 2024-06-05 at 11 47 59" src="https://github.com/fjorimucaj10/booking/assets/152699611/67f0ea9b-1711-4be8-84a4-97980b494faa">
 
-###Range Axiom:
+**Range Axiom:**
 The range of the property "address" is "PostalAddress".
 
 SPARQL Query:
@@ -137,18 +138,6 @@ WHERE {
   ?hotel schema:address ?address .
   ?address a schema:PostalAddress .
 }
-
-###SubClassOf Axiom:
-All instances of "PostalAddress" are also instances of "Address".
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX schema: <http://schema.org/>
-
-SELECT ?postalAddress
-WHERE {
-  ?postalAddress rdf:type schema:PostalAddress .
-}
-
-
 
 ## WP7: Querying the data with SPARQL
 One query should be without a "SELECT" statement, the other two should cover the elements "BIND", "AGGREGATION" and "OPTIONAL".

@@ -115,6 +115,41 @@ This rule applies to classes being subclasses of themselves, reinforcing the typ
 |-----------|-----------------------------------------------|------------------------------------------|
 | rdfs10    | `"@type": "Place"`, `"hasMap": "..."`        | `"@type": "ImageObject"`, `"hasMap": "..."` |
 
+##WP5 – Extension with OWL primitives and demonstration of reasoning 
+###SubPropertyOf Axiom:
+The property "address" is a sub-property of "hasAddress".
+###Query
+PREFIX schema: <http://schema.org/>
+
+SELECT ?hotel ?address
+WHERE {
+  ?hotel schema:address ?address .
+}
+
+###Range Axiom:
+The range of the property "address" is "PostalAddress".
+
+SPARQL Query:
+PREFIX schema: <http://schema.org/>
+
+SELECT ?hotel ?address
+WHERE {
+  ?hotel schema:address ?address .
+  ?address a schema:PostalAddress .
+}
+
+###SubClassOf Axiom:
+All instances of "PostalAddress" are also instances of "Address".
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?postalAddress
+WHERE {
+  ?postalAddress rdf:type schema:PostalAddress .
+}
+
+
+
 ## WP7: Querying the data with SPARQL
 One query should be without a "SELECT" statement, the other two should cover the elements "BIND", "AGGREGATION" and "OPTIONAL".
 

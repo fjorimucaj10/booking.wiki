@@ -159,20 +159,23 @@ _}_
 
 ### Query 2: Including "OPTIONAL" and "BIND"
 
-_PREFIX schema: <http://schema.org/>_
-_PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>_
 
-_SELECT (AVG(?adjustedRating) AS ?averageRating)_
+_PREFIX schema: <http://schema.org/>_
+
+_SELECT ?hotel ?name ?averageRating_
 _WHERE {_
-  _?hotel a schema:Hotel ._
+  _?hotel a schema:Hotel ;_
+         _schema:name ?name ._
   _OPTIONAL {_
     _?hotel schema:aggregateRating ?rating ._
     _?rating schema:ratingValue ?ratingValue ._
   _}_
   _BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)_
 _}_
+_GROUP BY ?hotel ?name ?averageRating_
 
-![image](https://github.com/fjorimucaj10/booking/assets/75145932/949ddc0c-002c-4291-9368-b33dd6902142)
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/450d3023-255f-4511-bb7e-1c8e237b8083)
+
 
 ### Query 3: Including "AVG" as "AGGREGATION"
 

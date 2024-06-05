@@ -129,7 +129,7 @@ WHERE {
 
 
 **Range Axiom:**
-The range of the property "address" is "PostalAddress".
+The range of the property "address" is "PostalAddress".This means that whenever the property "address" is used to link an individual to another individual, the object of that relationship must be an instance of the class "PostalAddress".
 
 SPARQL Query:
 PREFIX schema: <http://schema.org/>

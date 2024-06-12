@@ -140,6 +140,8 @@ WHERE {
   ?address a schema:PostalAddress .
 }
 
+<img width="1419" alt="Screenshot 2024-06-12 at 13 19 18" src="https://github.com/fjorimucaj10/booking/assets/152699611/95ff6f46-cd3e-40d2-8355-7e1d09566e77">
+
 
 ## WP7: Querying the data with SPARQL
 One query should be without a "SELECT" statement, the other two should cover the elements "BIND", "AGGREGATION" and "OPTIONAL".

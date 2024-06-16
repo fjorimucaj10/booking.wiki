@@ -187,7 +187,7 @@ Interpretation:
 `}`
 `GROUP BY ?hotel ?name ?adjustedRating`
 
-
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/7b0e38b7-4d33-4a1b-b637-b5c9a621e995)
 
 **Description:** With this Query we want to retrieve all resources, which are type of "schema:Hotel" and have the "schema:name" property. In an optional block we check, if the hotel resource has the "schema:aggregateRating" property and if this property has a "schema:ratingValue" property. If there is an existing ratingValue, we bind it to the new created variable adjustedRating, otherwise 0 is assigned.
 
@@ -201,6 +201,11 @@ Interpretation:
 * The query retrieves a list of hotels with their names and an adjusted rating.
 * The adjusted rating is either the actual rating value if it exists or 0 if it does not.
 * Results are grouped by hotel, name, and adjusted rating.
+
+Explanation of COALESCE:
+* evaluates its arguments in order and returns the first non-null value.
+* It is useful for providing default values when some data might be missing.
+* In the context of the query, it ensures that even if schema:ratingValue is missing, there is a meaningful default value (0 in this case) for ?adjustedRating.
 
 ### Query 3: Including "AVG" as "AGGREGATION"
 

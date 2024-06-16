@@ -189,13 +189,7 @@ Interpretation:
 
 
 
-**Description:** 
-
-Description of the search pattern:
-1. Matches any resource (?hotel) that is of type schema:Hotel.
-1. The ?hotel must have a schema:name property with the value bound to ?name.
-1. An optional block that checks if the ?hotel has an schema:aggregateRating property, and if the rating resource has a schema:ratingValue property.
-1. If ?ratingValue exists, BIND assigns it to ?adjustedRating; otherwise, 0 is assigned.
+**Description:** With this Query we want to retrieve all resources, which are type of "schema:Hotel" and have the "schema:name" property. In an optional block we check, if the hotel resource has the "schema:aggregateRating" property and if this property has a "schema:ratingValue" property. If there is an existing ratingValue, we bind it to the new created variable adjustedRating, otherwise 0 is assigned.
 
 Summary of what the Query does:
 * The query selects hotels, their names, and an adjusted rating.

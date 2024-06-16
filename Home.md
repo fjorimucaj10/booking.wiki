@@ -253,6 +253,18 @@ Summary of what the query does:
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/c02741cc-adde-4fc2-9d7d-86a5fca8ac52)
 
+
+**Description:** With this Query we want to count all resources, which are type of "schema:Hotel" and optionally have the "schema:address" property, which again has the "schema:addressRegion" property. Similar to the examples above, we bind the results of the COUNT statement to a newly created variable adjustedRegion. In case the addressRegion can be identified, we assign this value to the adjustedRegion, otherwise we simply say "Unknown Region". The output is then the counted number of all instances based on their assigned regions.
+
+Summary of what the Query does:
+
+* The query selects all regions of hotel resources
+* It tries to retrieve region
+* If the region is not present, it defaults to "Unknown Region".
+* It counts the number of hotels for each region
+* Results are grouped by hotel, name, and adjusted rating.
+
+
 ## WP8: Verifying your data with SHACL
 
 ### Shape for type "HOTEL"

@@ -192,18 +192,21 @@ Interpretation:
 **Description:** With this Query we want to retrieve all resources, which are type of "schema:Hotel" and have the "schema:name" property. In an optional block we check, if the hotel resource has the "schema:aggregateRating" property and if this property has a "schema:ratingValue" property. If there is an existing ratingValue, we bind it to the new created variable adjustedRating, otherwise 0 is assigned.
 
 Summary of what the Query does:
+
 * The query selects hotels, their names, and an adjusted rating.
 * It matches hotels with their names and tries to retrieve the rating value.
 * If the rating value is not present, it defaults to 0.
 * Results are grouped by hotel, name, and adjusted rating.
 
 Interpretation:
+
 * The query retrieves a list of hotels with their names and an adjusted rating.
 * The adjusted rating is either the actual rating value if it exists or 0 if it does not.
 * Results are grouped by hotel, name, and adjusted rating.
 
 Explanation of COALESCE:
-* evaluates its arguments in order and returns the first non-null value.
+
+* Evaluates its arguments in order and returns the first non-null value.
 * It is useful for providing default values when some data might be missing.
 * In the context of the query, it ensures that even if schema:ratingValue is missing, there is a meaningful default value (0 in this case) for ?adjustedRating.
 
@@ -224,6 +227,14 @@ Explanation of COALESCE:
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/6f3015b4-8a16-46a5-bcf5-066539091618)
 
+**Description:** With this query we want to retrieve an averageRating from all resources, which are type of "schema:Hotel" and optionally have a "schema:aggregateRating" property, which again has a "schema:ratingValue" property. We bind the ratingValue to the newly created variable adjustedRating, if the property to ratingValue is given, otherwise we assing the value "0" to it. Based on all the retrieved adjustedRatings we calculate the average and display the result.
+
+Summary of what the query does:
+
+* Identifies all resources of type schema:Hotel.
+* Optionally finds the rating value for each hotel.
+* Uses 0 as the default rating if no rating is found.
+* Computes the average of these ratings.
 
 ### Query 4: Including "OPTIONAL", "BIND" and "COUNT"
 

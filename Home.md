@@ -158,6 +158,7 @@ _}_
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/ed1ecbed-61ac-4937-a824-1d27250a3c26)
 
+**Description:**With this query we want to test, whether or not a query pattern has a solution. In this case we ask, if our dataset has a subject with the type "Hotel", which has a prpoerty "address" to an object "addressRegion" in "New York State". So in other words, we would like to know, if our dataset has any hotels with the addressRegion "New York State".
 
 ### Query 2: Including "OPTIONAL" and "BIND"
 

@@ -251,8 +251,7 @@ Summary of what the query does:
 `}`
 `GROUP BY ?adjustedRegion ?region`
 
-![image](https://github.com/fjorimucaj10/booking/assets/75145932/c02741cc-adde-4fc2-9d7d-86a5fca8ac52)
-
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/760f1678-8c95-458b-9fff-b14c56af9175)
 
 **Description:** With this Query we want to count all resources, which are type of "schema:Hotel" and optionally have the "schema:address" property, which again has the "schema:addressRegion" property. Similar to the examples above, we bind the results of the COUNT statement to a newly created variable adjustedRegion. In case the addressRegion can be identified, we assign this value to the adjustedRegion, otherwise we simply say "Unknown Region". The output is then the counted number of all instances based on their assigned regions.
 

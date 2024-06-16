@@ -158,7 +158,18 @@ _}_
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/ed1ecbed-61ac-4937-a824-1d27250a3c26)
 
-**Description:** With this query we want to test, whether or not a query pattern has a solution. In this case we ask, if our dataset has a subject with the type "Hotel", which has a prpoerty "address" to an object "addressRegion" in "New York State". So in other words, we would like to know, if our dataset has any hotels with the addressRegion "New York State". As we get "YES" returned, we know that there are some hotels with the adressRegion of "New York State", but we do not know, which and how many.
+**Description:** With this query we want to test, whether or not a query pattern has a solution and we get the answer by a returned "TRUE" or "FALSE" value. In this case we ask, if our dataset has any resource of type "schema:Hotel", which has the property "schema:address", which again must have a property "schema:addressRegion" with the value "New York State". 
+
+In other words, this query checks if there is at least one resource in the dataset that:
+
+* Is of type schema:Hotel.
+* Has an schema:address property that points to an address resource.
+* The address resource has a schema:addressRegion property with the value "New York State".
+
+Interpretation:
+
+* True: There exists at least one hotel in the dataset that has an address in the region "New York State".
+* False: There are no hotels in the dataset that have an address in the region "New York State".
 
 ### Query 2: Including "OPTIONAL" and "BIND"
 

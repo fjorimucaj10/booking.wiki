@@ -175,7 +175,7 @@ Interpretation:
 
 `PREFIX schema: <http://schema.org/>`
 
-`SELECT ?hotel ?name ?averageRating`
+`SELECT ?hotel ?name ?adjustedRating`
 `WHERE {`
   `?hotel a schema:Hotel ;`
          `schema:name ?name .`
@@ -185,11 +185,28 @@ Interpretation:
   `}`
   `BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)`
 `}`
-`GROUP BY ?hotel ?name ?averageRating`
+`GROUP BY ?hotel ?name ?adjustedRating`
 
-![image](https://github.com/fjorimucaj10/booking/assets/75145932/450d3023-255f-4511-bb7e-1c8e237b8083)
+
 
 **Description:** 
+
+Description of the search pattern:
+1. Matches any resource (?hotel) that is of type schema:Hotel.
+1. The ?hotel must have a schema:name property with the value bound to ?name.
+1. An optional block that checks if the ?hotel has an schema:aggregateRating property, and if the rating resource has a schema:ratingValue property.
+1. If ?ratingValue exists, BIND assigns it to ?adjustedRating; otherwise, 0 is assigned.
+
+Summary of what the Query does:
+* The query selects hotels, their names, and an adjusted rating.
+* It matches hotels with their names and tries to retrieve the rating value.
+* If the rating value is not present, it defaults to 0.
+* Results are grouped by hotel, name, and adjusted rating.
+
+Interpretation:
+* The query retrieves a list of hotels with their names and an adjusted rating.
+* The adjusted rating is either the actual rating value if it exists or 0 if it does not.
+* Results are grouped by hotel, name, and adjusted rating.
 
 ### Query 3: Including "AVG" as "AGGREGATION"
 

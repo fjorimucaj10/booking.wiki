@@ -173,56 +173,56 @@ Interpretation:
 
 ### Query 2: Including "OPTIONAL" and "BIND"
 
+`PREFIX schema: <http://schema.org/>`
 
-_PREFIX schema: <http://schema.org/>_
-
-_SELECT ?hotel ?name ?averageRating_
-_WHERE {_
-  _?hotel a schema:Hotel ;_
-         _schema:name ?name ._
-  _OPTIONAL {_
-    _?hotel schema:aggregateRating ?rating ._
-    _?rating schema:ratingValue ?ratingValue ._
-  _}_
-  _BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)_
-_}_
-_GROUP BY ?hotel ?name ?averageRating_
+`SELECT ?hotel ?name ?averageRating`
+`WHERE {`
+  `?hotel a schema:Hotel ;`
+         `schema:name ?name .`
+  `OPTIONAL {`
+    `?hotel schema:aggregateRating ?rating .`
+    `?rating schema:ratingValue ?ratingValue .`
+  `}`
+  `BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)`
+`}`
+`GROUP BY ?hotel ?name ?averageRating`
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/450d3023-255f-4511-bb7e-1c8e237b8083)
 
+**Description:** 
 
 ### Query 3: Including "AVG" as "AGGREGATION"
 
-_PREFIX schema: <http://schema.org/>_
-_PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>_
+`PREFIX schema: <http://schema.org/>`
+`PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
 
-_SELECT (AVG(?adjustedRating) AS ?averageRating)_
-_WHERE {_
-  _?hotel a schema:Hotel ._
-  _OPTIONAL {_
-    _?hotel schema:aggregateRating ?rating ._
-    _?rating schema:ratingValue ?ratingValue ._
-  _}_
-  _BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)_
-_}_
+`SELECT (AVG(?adjustedRating) AS ?averageRating)`
+`WHERE {`
+  `?hotel a schema:Hotel .`
+  `OPTIONAL {`
+    `?hotel schema:aggregateRating ?rating .`
+    `?rating schema:ratingValue ?ratingValue .`
+  `}`
+  `BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)`
+`}`
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/6f3015b4-8a16-46a5-bcf5-066539091618)
 
 
 ### Query 4: Including "OPTIONAL", "BIND" and "COUNT"
 
-_PREFIX schema: <http://schema.org/>_
+`PREFIX schema: <http://schema.org/>`
 
-_SELECT ?region (COUNT(?hotel) AS ?hotelCount)_
-_WHERE {_
-  _?hotel a schema:Hotel ._
-  _OPTIONAL {_
-    _?hotel schema:address ?address ._
-    _?address schema:addressRegion ?region ._
-  _}_
-  _BIND(COALESCE(?region, "Unknown Region") AS ?adjustedRegion)_
-_}_
-_GROUP BY ?adjustedRegion ?region_
+`SELECT ?region (COUNT(?hotel) AS ?hotelCount)`
+`WHERE {`
+  `?hotel a schema:Hotel .`
+  `OPTIONAL {`
+    `?hotel schema:address ?address .`
+    `?address schema:addressRegion ?region .`
+  `}`
+  `BIND(COALESCE(?region, "Unknown Region") AS ?adjustedRegion)`
+`}`
+`GROUP BY ?adjustedRegion ?region`
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/c02741cc-adde-4fc2-9d7d-86a5fca8ac52)
 

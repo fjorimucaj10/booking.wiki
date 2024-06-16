@@ -148,13 +148,13 @@ One query should be without a "SELECT" statement, the other two should cover the
 
 ### Query 1: Using no "SELECT" statement
 
-_PREFIX schema: <http://schema.org/>_
+`PREFIX schema: <http://schema.org/>`
 
-_ASK WHERE {_
-  _?hotel a schema:Hotel ;_
-         _schema:address ?address ._
-  _?address schema:addressRegion "New York State" ._
-_}_
+`ASK WHERE {`
+  `?hotel a schema:Hotel ;`
+         `schema:address ?address .`
+  `?address schema:addressRegion "New York State" .`
+`}`
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/ed1ecbed-61ac-4937-a824-1d27250a3c26)
 

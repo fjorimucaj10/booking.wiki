@@ -480,10 +480,10 @@ Adding a triple to our RDF dataset that uses the chosen SKOS property to link ou
 
 **This is our code snippet in turtle:**
 
-@prefix schema: <http://schema.org/> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix dbo: <http://dbpedia.org/ontology/> .
+`@prefix schema: <http://schema.org/> .`
+`@prefix skos: <http://www.w3.org/2004/02/skos/core#> .`
+`@prefix dbo: <http://dbpedia.org/ontology/> .`
 
-schema:Hotel a skos:Concept ;
-    skos:exactMatch dbo:Hotel .
+`schema:Hotel a skos:Concept ;`
+    `skos:exactMatch dbo:Hotel .`
 

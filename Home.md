@@ -323,33 +323,33 @@ full report see on separate document or GraphDB
 
 **Explanation of the validation report:**
 
-1. **`_:9289a761478c4cf3b264a2a6de36cc9112910 a sh:ValidationResult;`**
-   - This is a blank node (indicated by the `_:` prefix) representing a validation result.
+1. **_:9289a761478c4cf3b264a2a6de36cc9112910 a sh:ValidationResult;**
+   - This is a blank node (indicated by the _: prefix) representing a validation result.
 
-2. **`sh:focusNode <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0>;`**
-   - The `sh:focusNode` points to the RDF node that was validated and found to have an issue. In this case, it's the resource identified by `<http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0>`.
+2. **sh:focusNode <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0>;**
+   - The sh:focusNode points to the RDF node that was validated and found to have an issue. In this case, it's the resource identified by <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0>.
 
-3. **`rsx:shapesGraph rdf4j:SHACLShapeGraph;`**
-   - The `rsx:shapesGraph` property specifies the graph containing the SHACL shapes used for validation. Here, it refers to `rdf4j:SHACLShapeGraph`, which is a graph managed by the RDF4J framework.
+3. **rsx:shapesGraph rdf4j:SHACLShapeGraph;**
+   - The rsx:shapesGraph property specifies the graph containing the SHACL shapes used for validation. Here, it refers to rdf4j:SHACLShapeGraph, which is a graph managed by the RDF4J framework.
 
-4. **`sh:value <http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>;`**
-   - The `sh:value` property points to the specific value within the `sh:focusNode` that caused the validation issue. This is identified by `<http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>`.
+4. **sh:value <http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>;**
+   - The sh:value property points to the specific value within the sh:focusNode that caused the validation issue. This is identified by <http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>.
 
-5. **`sh:resultPath <http://schema.org/address>;`**
-   - The `sh:resultPath` indicates the property path that led to the validation issue. In this case, it's `<http://schema.org/address>`, meaning the issue is related to the `address` property of the focus node.
+5. **sh:resultPath <http://schema.org/address>;**
+   - The sh:resultPath indicates the property path that led to the validation issue. In this case, it's <http://schema.org/address>, meaning the issue is related to the `address` property of the focus node.
 
-6. **`sh:sourceConstraintComponent sh:ClassConstraintComponent;`**
-   - The `sh:sourceConstraintComponent` property specifies the type of constraint that was violated. Here, it's `sh:ClassConstraintComponent`, which means the focus node's `address` property did not conform to the expected class type.
+6. **sh:sourceConstraintComponent sh:ClassConstraintComponent;**
+   - The sh:sourceConstraintComponent property specifies the type of constraint that was violated. Here, it's sh:ClassConstraintComponent, which means the focus node's `address` property did not conform to the expected class type.
 
-7. **`sh:resultSeverity sh:Violation;`**
-   - The `sh:resultSeverity` property indicates the severity of the validation result. `sh:Violation` signifies a critical issue that must be addressed.
+7. **sh:resultSeverity sh:Violation;**
+   - The sh:resultSeverity property indicates the severity of the validation result. sh:Violation signifies a critical issue that must be addressed.
 
-8. **`sh:sourceShape _:c9aa6d2f-ea8a-40de-a5a4-330753981e17-6 .`**
-   - The `sh:sourceShape` points to the specific shape definition that was violated. It's another blank node that represents the shape in the SHACL shapes graph.
+8. **sh:sourceShape _:c9aa6d2f-ea8a-40de-a5a4-330753981e17-6 .**
+   - The sh:sourceShape points to the specific shape definition that was violated. It's another blank node that represents the shape in the SHACL shapes graph.
 
 **Summary**
 
-The validation report indicates that the RDF node `<http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0>` has an issue with its `address` property (`<http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>`). This `address` property did not conform to the expected class constraint defined in the SHACL shapes graph. The issue is critical and is classified as a `Violation`.
+The validation report indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0> has an issue with its address property (<http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>). This address property did not conform to the expected class constraint defined in the SHACL shapes graph. The issue is critical and is classified as a Violation.
 
 **Interpretation**
 

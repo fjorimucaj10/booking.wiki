@@ -347,12 +347,10 @@ full report see on separate document or GraphDB
 8. **sh:sourceShape _:c9aa6d2f-ea8a-40de-a5a4-330753981e17-6 .**
    - The sh:sourceShape points to the specific shape definition that was violated. It's another blank node that represents the shape in the SHACL shapes graph.
 
-**Summary**
-
+**Summary:**
 The validation report indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b0> has an issue with its address property (<http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>). This address property did not conform to the expected class constraint defined in the SHACL shapes graph. The issue is critical and is classified as a Violation.
 
-**Interpretation**
-
+**Interpretation:**
 The violation occurs because the value of the address property (<http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1>) does not conform to the expected class schema:PostalAddress. This means that <http:/booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5706-b1> is not recognized as an instance of schema:PostalAddress.
 
 ### Shape for type "AggregateRating"
@@ -414,13 +412,11 @@ full report see on separate document or GraphDB
 8. **sh:sourceShape _:e2d3fa16-bb25-406e-a8fd-329324de1d69-3 .**
    - The sh:sourceShape points to the specific shape definition that was violated. It's another blank node that represents the shape in the SHACL shapes graph.
 
-### Summary
-
-The validation report indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2> has an issue with its ratingValue property, which has a value of `8.6E0`. This value does not conform to the expected data type defined in the SHACL shape.
+**Summary:**
+The validation report indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2> has an issue with its ratingValue property, which has a value of 8.6E0. This value does not conform to the expected data type defined in the SHACL shape.
 
 **Interpretation:**
 The validation result indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2> has an issue with its ratingValue property, which has a value of 8.6E0. This value did not conform to the expected data type xsd:decimal, as required by the SHACL shape. Although 8.6E0 is a valid decimal representation, the validation system might be having issues recognizing scientific notation as valid for xsd:decimal.
-
 To address this issue, we might need to ensure that the value is represented in a way that the validation system accepts, possibly by avoiding scientific notation and using a standard decimal representation like 8.6.
 
 

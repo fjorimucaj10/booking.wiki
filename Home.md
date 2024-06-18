@@ -383,6 +383,47 @@ The violation occurs because the value of the address property (<http:/booking.c
     ] ;
     .
 
+### Validation report:
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/f53cb424-105f-42ba-88f1-8fb60ca7c7c8)
+
+full report see on separate document or GraphDB
+
+**Explanation of the validation report:**
+
+1. **_:f24233254a604dd9938164bbcb953e3224424 a sh:ValidationResult;**
+   - This is a blank node representing a validation result.
+
+2. **sh:focusNode <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2>;**
+   - The sh:focusNode points to the RDF node that was validated and found to have an issue. In this case, it's the resource identified by <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2>.
+
+3. **rsx:shapesGraph rdf4j:SHACLShapeGraph;**
+   - The rsx:shapesGraph property specifies the graph containing the SHACL shapes used for validation. Here, it refers to rdf4j:SHACLShapeGraph, which is a graph managed by the RDF4J framework.
+
+4. **sh:value 8.6E0;**
+   - The sh:value property points to the specific value within the sh:focusNode that caused the validation issue. Here, the value 8.6E0 (which is 8.6 in scientific notation) is causing the issue.
+
+5. **sh:resultPath <http://schema.org/ratingValue>;**
+   - The sh:resultPath indicates the property path that led to the validation issue. In this case, it's <http://schema.org/ratingValue>, meaning the issue is related to the ratingValue property of the focus node.
+
+6. **sh:sourceConstraintComponent sh:DatatypeConstraintComponent;**
+   - The sh:sourceConstraintComponent property specifies the type of constraint that was violated. Here, it's sh:DatatypeConstraintComponent, which means the data type of the value did not match the expected data type.
+
+7. **sh:resultSeverity sh:Violation;**
+   - The sh:resultSeverity property indicates the severity of the validation result. sh:Violation signifies a critical issue that must be addressed.
+
+8. **sh:sourceShape _:e2d3fa16-bb25-406e-a8fd-329324de1d69-3 .**
+   - The sh:sourceShape points to the specific shape definition that was violated. It's another blank node that represents the shape in the SHACL shapes graph.
+
+### Summary
+
+The validation report indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2> has an issue with its ratingValue property, which has a value of `8.6E0`. This value does not conform to the expected data type defined in the SHACL shape.
+
+**Interpretation:**
+The validation result indicates that the RDF node <http://booking.com/genid-935cdb69c8164e10bf6b2d57333dcd0d5568-b2> has an issue with its ratingValue property, which has a value of 8.6E0. This value did not conform to the expected data type xsd:decimal, as required by the SHACL shape. Although 8.6E0 is a valid decimal representation, the validation system might be having issues recognizing scientific notation as valid for xsd:decimal.
+
+To address this issue, we might need to ensure that the value is represented in a way that the validation system accepts, possibly by avoiding scientific notation and using a standard decimal representation like 8.6.
+
+
 ### Shape for "PostalAddress"
 
     @prefix sh: <http://www.w3.org/ns/shacl#> .

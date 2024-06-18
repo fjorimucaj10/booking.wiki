@@ -461,3 +461,29 @@ To address this issue, we might need to ensure that the value is represented in 
 
 ### Validation report:
 There were no issues reported about this shape.
+
+## WP6 and WP9: Linking a type from DBpedia via SKOS relation
+
+To link the Hotel type in our dataset with a corresponding type from DBpedia using a SKOS (Simple Knowledge Organization System) relation, we did the following steps:
+
+**Identification of the corresponding type in DBpedia:**
+In DBpedia we could figure out the type for hotels is typically dbo:Hotel. 
+
+**Choosing of a suitable SKOS relation:**
+SKOS provides several properties for linking concepts, including skos:exactMatch, skos:closeMatch, skos:broadMatch, and skos:narrowMatch. For linking our Hotel type to DBpedia's Hotel type, skos:exactMatch or skos:closeMatch is propably the most appropriate:
+
+* skos:exactMatch if the concepts are considered identical in meaning.
+* skos:closeMatch if the concepts are very similar but not identical.
+
+**Adding the SKOS relation to our dataset:**
+Adding a triple to our RDF dataset that uses the chosen SKOS property to link our Hotel type to the DBpedia Hotel type.
+
+**This is our code snippet in turtle:**
+
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+
+schema:Hotel a skos:Concept ;
+    skos:exactMatch dbo:Hotel .
+

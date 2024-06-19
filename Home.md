@@ -486,21 +486,21 @@ The violation occurs because the value of the address property (<http:/booking.c
 
 **Property for schema:bestRating**:
 
-     - The path schema:bestRating specifies the property being constrained.
-     - The datatype for this property is xsd:decimal, meaning the values must be decimal numbers.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:bestRating value.
+   - The path schema:bestRating specifies the property being constrained.
+   - The datatype for this property is xsd:decimal, meaning the values must be decimal numbers.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:bestRating value.
 
 **Property for schema:reviewCount**:
 
-     - The path schema:reviewCount specifies the property being constrained.
-     - The datatype for this property is xsd:integer, meaning the values must be integer numbers.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:reviewCount value.
+   - The path schema:reviewCount specifies the property being constrained.
+   - The datatype for this property is xsd:integer, meaning the values must be integer numbers.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:reviewCount value.
 
 **Property for schema:ratingValue**:
 
-     - The path schema:ratingValue specifies the property being constrained.
-     - The datatype for this property is xsd:decimal, meaning the values must be decimal numbers.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:ratingValue value.
+   - The path schema:ratingValue specifies the property being constrained.
+   - The datatype for this property is xsd:decimal, meaning the values must be decimal numbers.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:ratingValue value.
 
 ### Validation report:
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/f53cb424-105f-42ba-88f1-8fb60ca7c7c8)
@@ -599,33 +599,33 @@ This SHACL shape defines constraints for validating instances of the schema:Post
 
 **Property for schema:addressLocality**:
 
-     - The path schema:addressLocality specifies the property being constrained.
-     - The datatype for this property is xsd:string, meaning the values must be strings.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:addressLocality value.
+   - The path schema:addressLocality specifies the property being constrained.
+   - The datatype for this property is xsd:string, meaning the values must be strings.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:addressLocality value.
 
 **Property for schema:addressCountry**:
 
-     - The path schema:addressCountry specifies the property being constrained.
-     - The datatype for this property is xsd:string, meaning the values must be strings.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:addressCountry value.
+   - The path schema:addressCountry specifies the property being constrained.
+   - The datatype for this property is xsd:string, meaning the values must be strings.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:addressCountry value.
 
 **Property for schema:postalCode**:
 
-     - The path schema:postalCode specifies the property being constrained.
-     - The datatype for this property is xsd:string, meaning the values must be strings.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:postalCode value.
+   - The path schema:postalCode specifies the property being constrained.
+   - The datatype for this property is xsd:string, meaning the values must be strings.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:postalCode value.
 
 **Property for schema:addressRegion**:
 
-     - The path schema:addressRegion specifies the property being constrained.
-     - The datatype for this property is xsd:string, meaning the values must be strings.
-     - No minimum count is specified, so this property is optional; it can appear zero or more times in a schema:PostalAddress instance.
+   - The path schema:addressRegion specifies the property being constrained.
+   - The datatype for this property is xsd:string, meaning the values must be strings.
+   - No minimum count is specified, so this property is optional; it can appear zero or more times in a schema:PostalAddress instance.
 
 **Property for schema:streetAddress**:
 
-     - The path schema:streetAddress specifies the property being constrained.
-     - The datatype for this property is xsd:string, meaning the values must be strings.
-     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:streetAddress value.
+   - The path schema:streetAddress specifies the property being constrained.
+   - The datatype for this property is xsd:string, meaning the values must be strings.
+   - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:streetAddress value.
 
 
 ### Validation report:

@@ -282,6 +282,11 @@ Summary of what the Query does:
 
 ## WP8: Verifying your data with SHACL
 
+### SHACL Validator
+**The Eclipse RDF4J Framework:** Eclipse RDF4J™ is an open source modular Java framework for working with [RDF](https://www.w3.org/TR/rdf11-primer/) data. This includes parsing, storing, inferencing and querying of/over such data. It offers an easy-to-use API that can be connected to all leading RDF storage solutions. It allows you to connect with [SPARQL](https://www.w3.org/TR/sparql11-overview/) endpoints and create applications that leverage the power of [Linked Data](http://linkeddata.org/) and [Semantic Web](http://www.w3.org/2001/sw/).
+
+We connected to this validator by simply enabling the SHACL features for a new repository, which automatically reserves the graph http://rdf4j.org/schema/rdf4j#SHACLShapeGraph for the ShaclSail service.
+
 ### Shape for type "HOTEL"
 
     @prefix sh: <http://www.w3.org/ns/shacl#> .

@@ -192,15 +192,19 @@ Interpretation:
 `PREFIX schema: <http://schema.org/>`
 
 `SELECT ?hotel ?name ?adjustedRating`
+
 `WHERE {`
   `?hotel a schema:Hotel ;`
          `schema:name ?name .`
+
   `OPTIONAL {`
     `?hotel schema:aggregateRating ?rating .`
     `?rating schema:ratingValue ?ratingValue .`
   `}`
+
   `BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)`
 `}`
+
 `GROUP BY ?hotel ?name ?adjustedRating`
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/7b0e38b7-4d33-4a1b-b637-b5c9a621e995)

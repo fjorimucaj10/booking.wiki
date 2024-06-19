@@ -289,7 +289,7 @@ Summary of what the Query does:
 * It tries to retrieve region
 * If the region is not present, it defaults to "Unknown Region".
 * It counts the number of hotels for each region
-* Results are grouped by hotel, name, and adjusted rating.
+* Results are grouped by adjusted rating.
 
 
 ## WP8: Verifying your data with SHACL

@@ -262,22 +262,22 @@ Summary of what the query does:
 
 ### Query 4: Including "OPTIONAL", "BIND" and "COUNT"
 
-`PREFIX schema: <http://schema.org/>`
+PREFIX schema: <http://schema.org/>
 
-`SELECT ?region (COUNT(?hotel) AS ?hotelCount)`
+SELECT ?adjustedRegion (COUNT(?hotel) AS ?hotelCount)
 
-`WHERE {`
-  `?hotel a schema:Hotel .`
+WHERE {
+  ?hotel a schema:Hotel .
 
-  `OPTIONAL {`
-    `?hotel schema:address ?address .`
-    `?address schema:addressRegion ?region .`
-  `}`
+  OPTIONAL {
+    ?hotel schema:address ?address .
+    ?address schema:addressRegion ?region .
+  }
 
-  `BIND(COALESCE(?region, "Unknown Region") AS ?adjustedRegion)`
-`}`
+  BIND(COALESCE(?region, "Unknown Region") AS ?adjustedRegion)
+}
 
-`GROUP BY ?adjustedRegion ?region`
+GROUP BY ?adjustedRegion
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/760f1678-8c95-458b-9fff-b14c56af9175)
 

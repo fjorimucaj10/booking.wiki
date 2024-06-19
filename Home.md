@@ -28,7 +28,6 @@ The `BookingSpider` class is the main component of the project. It is a Scrapy s
 | Schema Class | Count | Percentage | Properties |
 |--------------|-------|------------|------------|
 | Hotel        | 1007  | 100.0%     | url, @context, address, priceRange, description, hasMap, name, @type, image, aggregateRating |
-
 <h3>Table: Element Associations in Ontology with Percentage of Occurrence</h3>
 Element | Type | Property of | Description | Count | Percentage (%)
 -- | -- | -- | -- | -- | --
@@ -55,6 +54,8 @@ url | Thing | - | URL of the item. | 1004 | 39.35
 image | ImageObject/URL | Thing | An image of the item. | 1003 | 39.31
 priceRange | Offer | - | The price range of the item. | 1004 | 39.35
 hasMap | Place | - | A URL to a map of the place. | 1004 | 39.35
+
+<p>In</p>
 
 
 

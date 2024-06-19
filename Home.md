@@ -657,5 +657,5 @@ Adding a triple to our RDF dataset that uses the chosen SKOS property to link ou
 
 `schema:Hotel a skos:Concept ;`
 
-    `skos:exactMatch dbo:Hotel .`
+`skos:exactMatch dbo:Hotel .`
 

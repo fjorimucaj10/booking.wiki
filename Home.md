@@ -405,7 +405,7 @@ We connected to this validator by simply enabling the SHACL features for a new r
    - It specifies that the value must be a URI (xsd:anyURI).
 
 ### Validation report:
-![image](https://github.com/fjorimucaj10/booking/assets/75145932/e8c22bf9-3428-4241-89aa-ae253997a67e)
+![image](https://github.com/fjorimucaj10/booking/assets/75145932/3d27c888-9f77-4d08-a4e5-337c4e40be0f)
 
 full report see on separate document or GraphDB
 

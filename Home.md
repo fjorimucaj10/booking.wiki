@@ -349,6 +349,61 @@ We connected to this validator by simply enabling the SHACL features for a new r
     ] ;
     .
 
+**Explanation of the shape:**
+
+**Namespaces**:
+
+- sh: The SHACL namespace, used for defining shapes and constraints.
+- schema: The Schema.org namespace, used for properties and classes from Schema.org.
+- xsd: The XML Schema namespace, used for defining data types.
+
+**Node Shape Definition**:
+
+- schema:HotelShape is defined as a SHACL NodeShape, meaning it describes constraints on instances of a class.
+- sh:targetClass schema:Hotel indicates that this shape applies to instances of schema:Hotel.
+
+**Property Constraints**:
+
+1. **Name Property**:
+
+   - This property constraint applies to schema:name.
+   - It specifies that the value of schema:name must be a string (xsd:string).
+
+2. **Aggregate Rating Property**:
+
+   - This property constraint applies to schema:aggregateRating.
+   - It specifies that the value must be an instance of schema:AggregateRating.
+
+3. **Image Property**:
+
+   - This property constraint applies to schema:image.
+   - It specifies that the value must be a URI (xsd:anyURI).
+
+4. **Map Property**:
+
+   - This property constraint applies to schema:hasMap.
+   - It specifies that the value must be a URI (xsd:anyURI).
+
+5. **Price Range Property**:
+
+   - This property constraint applies to schema:priceRange.
+   - It specifies that the value must be a string (xsd:string).
+
+6. **Address Property**:
+
+   - This property constraint applies to schema:address.
+   - It specifies that the value must be an instance of schema:PostalAddress.
+
+7. **Description Property**:
+
+   - This property constraint applies to schema:description.
+   - It specifies that the value must be a string (xsd:string).
+
+8. **URL Property**:
+
+   - This property constraint applies to schema:url.
+   - It specifies that the value must be a URI (xsd:anyURI).
+
 ### Validation report:
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/e8c22bf9-3428-4241-89aa-ae253997a67e)
 
@@ -413,6 +468,34 @@ The violation occurs because the value of the address property (<http:/booking.c
         sh:minCount 1 ;  # Required, assuming high usage
     ] ;
     .
+
+**Explanation of the shape:**
+This SHACL shape defines constraints for validating instances of the `schema:AggregateRating` class. Here's a breakdown of its components:
+
+1. **Namespace Prefixes**:
+   - sh: is the prefix for the SHACL vocabulary.
+   - schema: is the prefix for the Schema.org vocabulary.
+   - xsd: is the prefix for XML Schema datatypes.
+
+2. **Node Shape Definition**:
+   - schema:AggregateRatingShape is declared as a sh:NodeShape, which means it describes the constraints that instances of a certain class must satisfy.
+   - The target class for this shape is schema:AggregateRating, indicating that the constraints apply to all instances of `schema:AggregateRating`.
+
+3. **Property Constraints**:
+   - **Property for schema:bestRating**:
+     - The path schema:bestRating specifies the property being constrained.
+     - The datatype for this property is xsd:decimal, meaning the values must be decimal numbers.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:bestRating value.
+
+**Property for schema:reviewCount**:
+     - The path schema:reviewCount specifies the property being constrained.
+     - The datatype for this property is xsd:integer, meaning the values must be integer numbers.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:reviewCount value.
+
+**Property for schema:ratingValue**:
+     - The path schema:ratingValue specifies the property being constrained.
+     - The datatype for this property is xsd:decimal, meaning the values must be decimal numbers.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:AggregateRating instance must have at least one schema:ratingValue value.
 
 ### Validation report:
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/f53cb424-105f-42ba-88f1-8fb60ca7c7c8)
@@ -491,6 +574,45 @@ To address this issue, we might need to ensure that the value is represented in 
         sh:minCount 1 ;  # Required, assuming high usage
     ] ;
     .
+
+**Explanation of the shape:**
+This SHACL shape defines constraints for validating instances of the schema:PostalAddress class. Here's a detailed explanation of its components:
+
+1. **Namespace Prefixes**:
+   - sh: is the prefix for the SHACL vocabulary.
+   - schema: is the prefix for the Schema.org vocabulary.
+   - xsd: is the prefix for XML Schema datatypes.
+
+2. **Node Shape Definition**:
+   - schema:PostalAddressShape is declared as a sh:NodeShape, which means it describes the constraints that instances of a certain class must satisfy.
+   - The target class for this shape is schema:PostalAddress, indicating that the constraints apply to all instances of schema:PostalAddress.
+
+3. **Property Constraints**:
+   - **Property for schema:addressLocality**:
+     - The path schema:addressLocality specifies the property being constrained.
+     - The datatype for this property is xsd:string, meaning the values must be strings.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:addressLocality value.
+
+   - **Property for schema:addressCountry**:
+     - The path schema:addressCountry specifies the property being constrained.
+     - The datatype for this property is xsd:string, meaning the values must be strings.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:addressCountry value.
+
+**Property for schema:postalCode**:
+     - The path schema:postalCode specifies the property being constrained.
+     - The datatype for this property is xsd:string, meaning the values must be strings.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:postalCode value.
+
+**Property for schema:addressRegion**:
+     - The path schema:addressRegion specifies the property being constrained.
+     - The datatype for this property is xsd:string, meaning the values must be strings.
+     - No minimum count is specified, so this property is optional; it can appear zero or more times in a schema:PostalAddress instance.
+
+**Property for schema:streetAddress**:
+     - The path schema:streetAddress specifies the property being constrained.
+     - The datatype for this property is xsd:string, meaning the values must be strings.
+     - A minimum count (sh:minCount) of 1 is set, making this property mandatory; each schema:PostalAddress instance must have at least one schema:streetAddress value.
+
 
 ### Validation report:
 There were no issues reported about this shape.

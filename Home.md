@@ -29,18 +29,33 @@ The `BookingSpider` class is the main component of the project. It is a Scrapy s
 |--------------|-------|------------|------------|
 | Hotel        | 1007  | 100.0%     | url, @context, address, priceRange, description, hasMap, name, @type, image, aggregateRating |
 
-| Schema Property  | Count | Percentage | Classes |
-|------------------|-------|------------|---------|
-| url              | 1007  | 100%       | Hotel   |
-| @context         | 1007  | 100%       | Hotel   |
-| address          | 1007  | 100%       | Hotel   |
-| priceRange       | 1007  | 100%       | Hotel   |
-| description      | 1007  | 100%       | Hotel   |
-| hasMap           | 1007  | 100%       | Hotel   |
-| name             | 1007  | 100%       | Hotel   |
-| @type            | 1007  | 100%       | Hotel   |
-| image            | 1007  | 100%       | Hotel   |
-| aggregateRating  | 497   | 49.35%     | Hotel   |
+<h3>Table: Element Associations in Ontology with Percentage of Occurrence</h3>
+Element | Type | Property of | Description | Count | Percentage (%)
+-- | -- | -- | -- | -- | --
+@context | JSON-LD | - | Defines the context for interpreting the data. | 1009 | 39.52
+@type | JSON-LD | - | Specifies the type of schema entity (e.g., Hotel, Place). | 2553 | 100.00
+@id | JSON-LD | - | Provides a unique identifier for the entity. | 2013 | 78.84
+address | PostalAddress | - | The address of the item. | 1004 | 39.35
+addressLocality | PostalAddress | address | The locality in which the street address is. | 1004 | 39.35
+streetAddress | PostalAddress | address | The street address. | 1004 | 39.35
+addressRegion | PostalAddress | address | The region in which the locality is. | 1004 | 39.35
+addressCountry | PostalAddress | address | The country. | 1004 | 39.35
+postalCode | PostalAddress | address | The postal code. | 1004 | 39.35
+geo | GeoCoordinates | Place | The geographical coordinates of the place. | 5 | 0.20
+latitude | GeoCoordinates | geo | The latitude of a location. | 5 | 0.20
+longitude | GeoCoordinates | geo | The longitude of a location. | 5 | 0.20
+aggregateRating | AggregateRating | Thing | The overall rating based on reviews or ratings. | 530 | 20.74
+bestRating | AggregateRating | aggregateRating | The highest possible rating. | 530 | 20.74
+ratingValue | AggregateRating | aggregateRating | The rating for the content. | 530 | 20.74
+reviewCount | AggregateRating | aggregateRating | The number of reviews for the item. | 530 | 20.74
+contentLocation | Place | - | The location depicted or described in the content. | 5 | 0.20
+description | Thing | - | A description of the item. | 1004 | 39.35
+name | Thing | - | The name of the item. | 1004 | 39.35
+url | Thing | - | URL of the item. | 1004 | 39.35
+image | ImageObject/URL | Thing | An image of the item. | 1003 | 39.31
+priceRange | Offer | - | The price range of the item. | 1004 | 39.35
+hasMap | Place | - | A URL to a map of the place. | 1004 | 39.35
+
 
 
 Each row in the table represents either a schema class or a schema property. For schema classes, we have columns for the class name, count, and percentage. For schema properties, we have columns for the property name, count, and percentage.

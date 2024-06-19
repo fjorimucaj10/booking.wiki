@@ -179,7 +179,7 @@ One query should be without a "SELECT" statement, the other two should cover the
 In other words, this query checks if there is at least one resource in the dataset that:
 
 * Is of type schema:Hotel.
-* Has an schema:address property that points to an address resource.
+* Has a schema:address property that points to an address resource.
 * The address resource has a schema:addressRegion property with the value "New York State".
 
 Interpretation:

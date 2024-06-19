@@ -167,6 +167,7 @@ One query should be without a "SELECT" statement, the other two should cover the
 `PREFIX schema: <http://schema.org/>`
 
 `ASK WHERE {`
+
   `?hotel a schema:Hotel ;`
          `schema:address ?address .`
   `?address schema:addressRegion "New York State" .`
@@ -236,12 +237,15 @@ Explanation of COALESCE:
 `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
 
 `SELECT (AVG(?adjustedRating) AS ?averageRating)`
+
 `WHERE {`
   `?hotel a schema:Hotel .`
+
   `OPTIONAL {`
     `?hotel schema:aggregateRating ?rating .`
     `?rating schema:ratingValue ?ratingValue .`
   `}`
+
   `BIND(COALESCE(?ratingValue, 0) AS ?adjustedRating)`
 `}`
 
@@ -261,14 +265,18 @@ Summary of what the query does:
 `PREFIX schema: <http://schema.org/>`
 
 `SELECT ?region (COUNT(?hotel) AS ?hotelCount)`
+
 `WHERE {`
   `?hotel a schema:Hotel .`
+
   `OPTIONAL {`
     `?hotel schema:address ?address .`
     `?address schema:addressRegion ?region .`
   `}`
+
   `BIND(COALESCE(?region, "Unknown Region") AS ?adjustedRegion)`
 `}`
+
 `GROUP BY ?adjustedRegion ?region`
 
 ![image](https://github.com/fjorimucaj10/booking/assets/75145932/760f1678-8c95-458b-9fff-b14c56af9175)
